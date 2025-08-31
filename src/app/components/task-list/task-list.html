@@ -1,0 +1,11 @@
+<h2>Tareas completadas (procesadas con operadores RxJS)</h2>
+
+@if (completedUppercaseTasks$ | async; as tasks) {
+  <ul>
+    @for (t of tasks; track t.id) {
+      <li>{{ t.name }} — Completada</li>
+    }
+  </ul>
+} @else {
+  <p>Cargando tareas…</p>
+}
